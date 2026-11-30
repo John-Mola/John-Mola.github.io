@@ -1,6 +1,8 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
 
-gem 'jekyll-paginate'
-gem 'github-pages', group: :jekyll_plugins
-gem 'jekyll-seo-tag'
-gem 'tzinfo-data'
+# Matches what GitHub Pages runs, for building the site on your own computer:
+#   bundle install
+#   bundle exec jekyll serve
+gem "github-pages", group: :jekyll_plugins
+gem "webrick"
+gem "tzinfo-data", platforms: [:windows, :jruby]

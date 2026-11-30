@@ -1,0 +1,12 @@
+# Network card on the home page.
+# intro: optional sentence above the list
+# items: title is required; url and note are optional
+items:
+  - title: MolaLab.org
+    url: https://molalab.org
+  - title: Medium
+    url: https://medium.com/@johnmola
+  - title: Lorem ipsum
+    url: "#network"
+  - title: Dolor sit amet
+    url: "#network"

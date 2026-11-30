@@ -1,0 +1,10 @@
+# Side Projects card on the home page.
+# intro: optional sentence above the list
+# items: title is required; url and note are optional
+intro: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+items:
+  - title: Lorem ipsum dolor
+    url: "#projects"
+    note: Lorem ipsum
+  - title: Sit amet consectetur
+    url: "#projects"

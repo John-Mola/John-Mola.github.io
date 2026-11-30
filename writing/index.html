@@ -1,0 +1,23 @@
+---
+layout: default
+title: Writing
+permalink: /writing/
+redirect_from:
+  - /blog/
+---
+<div class="map paper" id="map">
+  <svg id="topo" aria-hidden="true"></svg>
+  <div class="sheet-top"><a class="back" href="{{ '/' | relative_url }}">← {{ site.title }}</a><a class="back" href="{{ '/feed.xml' | relative_url }}">RSS</a></div>
+  <section class="sheet">
+    <h1>Writing</h1>
+    <ul class="postlist">
+      {%- for post in site.posts %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {%- if post.tags.size > 0 %}<span class="ptags">{{ post.tags | join: " · " }}</span>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+</div>
