@@ -19,28 +19,83 @@
     let seed = 7;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
+    // Topo background: one smooth elevation surface, traced into evenly spaced contour lines
+    // (marching squares), so lines never cross. Every fifth line is a darker index contour,
+    // and the highest ground gets a faint vegetation tint.
+    const cssColor = name => {
+      const probe = document.createElement("i");
+      probe.style.cssText = `position:absolute;visibility:hidden;color:var(${name})`;
+      document.body.appendChild(probe);
+      const c = getComputedStyle(probe).color;
+      probe.remove();
+      return c;
+    };
     const drawTopo = () => {
+      if (!W || !H) return;
       seed = 7;
-      let out = "";
-      const centers = Math.max(3, Math.round(H / 420));
-      for (let c = 0; c < centers; c++) {
-        const cx = rnd() * W, cy = (c + .5) * H / centers + (rnd() - .5) * 200;
-        const ph = [rnd() * 6, rnd() * 6, rnd() * 6];
-        for (let k = 1; k <= 9; k++) {
-          const r = k * 46 + rnd() * 8;
-          let d = "";
-          for (let i = 0; i <= 72; i++) {
-            const a = i / 72 * Math.PI * 2;
-            const rr = r * (1 + .16 * Math.sin(3 * a + ph[0]) + .08 * Math.sin(5 * a + ph[1] + k * .2) + .05 * Math.sin(2 * a + ph[2]));
-            d += (i ? "L" : "M") + (cx + Math.cos(a) * rr * 1.35).toFixed(1) + "," + (cy + Math.sin(a) * rr).toFixed(1);
-          }
-          const veg = c % 2 === 0 && k <= 3 ? "var(--veg)" : "none";
-          out += `<path d="${d}Z" fill="${veg}" stroke="${k % 4 === 0 ? "var(--index)" : "var(--contour)"}" stroke-width="${k % 4 === 0 ? 1.8 : 1}"/>`;
+      const hills = [];
+      const count = Math.max(6, Math.round(W * H / 160000));
+      for (let i = 0; i < count; i++) {
+        const sx = 140 + rnd() * 260, sy = sx * (.6 + rnd() * .8);
+        hills.push({x: rnd() * W, y: rnd() * H, a: (rnd() < .72 ? 1 : -.7) * (.6 + rnd()), sx: 2 * sx * sx, sy: 2 * sy * sy});
+      }
+      const ph = [rnd() * 6, rnd() * 6, rnd() * 6];
+      const elev = (x, y) => {
+        let h = .18 * Math.sin(x / 310 + ph[0]) * Math.cos(y / 270 + ph[1]) + .1 * Math.sin((x + y) / 190 + ph[2]);
+        for (const k of hills) { const dx = x - k.x, dy = y - k.y; h += k.a * Math.exp(-(dx * dx / k.sx + dy * dy / k.sy)); }
+        return h;
+      };
+      const cell = 8, cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1;
+      const g = new Float32Array(cols * rows);
+      let lo = Infinity, hi = -Infinity;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const v = elev(c * cell, r * cell); g[r * cols + c] = v;
+        if (v < lo) lo = v; if (v > hi) hi = v;
+      }
+      const step = (hi - lo) / 30;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2, 16000 / H);
+      topo.width = Math.round(W * dpr); topo.height = Math.round(H * dpr);
+      const ctx = topo.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      // vegetation tint on the higher ground, drawn small and scaled up so the edges stay soft
+      const veg = document.createElement("canvas");
+      veg.width = cols; veg.height = rows;
+      const vctx = veg.getContext("2d"), img = vctx.createImageData(cols, rows);
+      const vegAt = lo + (hi - lo) * .62;
+      for (let i = 0; i < g.length; i++) if (g[i] > vegAt) { img.data[i * 4 + 3] = Math.min(255, 140 + (g[i] - vegAt) / (hi - vegAt) * 115); }
+      vctx.putImageData(img, 0, 0);
+      vctx.globalCompositeOperation = "source-in";
+      vctx.fillStyle = cssColor("--veg"); vctx.fillRect(0, 0, cols, rows);
+      ctx.imageSmoothingEnabled = true;
+      ctx.filter = "blur(5px)";
+      ctx.drawImage(veg, 0, 0, cols * cell, rows * cell);
+      ctx.filter = "none";
+
+      // contour lines
+      const thin = new Path2D(), thick = new Path2D();
+      const lerp = (a, b, lv) => (lv - a) / (b - a);
+      for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+        const tl = g[r * cols + c], tr = g[r * cols + c + 1], br = g[(r + 1) * cols + c + 1], bl = g[(r + 1) * cols + c];
+        const mn = Math.min(tl, tr, br, bl), mx = Math.max(tl, tr, br, bl);
+        const x = c * cell, y = r * cell;
+        for (let n = Math.ceil((mn - lo) / step); lo + n * step < mx; n++) {
+          const lv = lo + n * step;
+          const pts = [];
+          if ((tl < lv) !== (tr < lv)) pts.push([x + lerp(tl, tr, lv) * cell, y]);
+          if ((tr < lv) !== (br < lv)) pts.push([x + cell, y + lerp(tr, br, lv) * cell]);
+          if ((bl < lv) !== (br < lv)) pts.push([x + lerp(bl, br, lv) * cell, y + cell]);
+          if ((tl < lv) !== (bl < lv)) pts.push([x, y + lerp(tl, bl, lv) * cell]);
+          const path = n % 5 === 0 ? thick : thin;
+          for (let k = 0; k + 1 < pts.length; k += 2) { path.moveTo(pts[k][0], pts[k][1]); path.lineTo(pts[k + 1][0], pts[k + 1][1]); }
         }
       }
-      topo.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      topo.innerHTML = out;
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.strokeStyle = cssColor("--contour"); ctx.lineWidth = 1; ctx.stroke(thin);
+      ctx.strokeStyle = cssColor("--index"); ctx.lineWidth = 1.8; ctx.stroke(thick);
     };
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => drawTopo());
 
     if (!full) {
       const ro = new ResizeObserver(() => { W = map.clientWidth; H = map.scrollHeight; drawTopo(); });
@@ -65,6 +120,11 @@
           const n = kind === "aster" ? 18 : kind === "sun" ? 16 : 12, pl = kind === "aster" ? 15 : 24, pw = kind === "aster" ? 3.2 : 7;
           for (let i = 0; i < n; i++) g += `<ellipse cx="0" cy="${-pl * s * .75}" rx="${pw * s}" ry="${pl * s * .55}" fill="${c}" transform="rotate(${i * 360 / n})"/>`;
           g += `<circle r="${(kind === "sun" ? 14 : kind === "cone" ? 11 : 6) * s}" fill="${kind === "sun" ? "#5a3412" : kind === "cone" ? "#c9611a" : "#f2c200"}"/>`;
+        } else if (kind === "columbine") {
+          // Colorado blue columbine: five violet sepals behind five white petals, yellow centre
+          for (let i = 0; i < 5; i++) g += `<ellipse cx="0" cy="${-16 * s}" rx="${6 * s}" ry="${13 * s}" fill="${c}" transform="rotate(${i * 72})"/>`;
+          for (let i = 0; i < 5; i++) g += `<ellipse cx="0" cy="${-8 * s}" rx="${4.6 * s}" ry="${8 * s}" fill="#fbf8ff" stroke="${c}" stroke-width="${.6 * s}" transform="rotate(${i * 72 + 36})"/>`;
+          g += `<circle r="${4.5 * s}" fill="#f2c200"/>`;
         } else if (kind === "lupine") {
           for (let i = 0; i < 7; i++) { const y = 20 * s - i * 8 * s, w = (9 - i * .9) * s; g += `<ellipse cx="${-w * .6}" cy="${y}" rx="${w * .6}" ry="${4.5 * s}" fill="${c}"/><ellipse cx="${w * .6}" cy="${y - 4 * s}" rx="${w * .6}" ry="${4.5 * s}" fill="${i % 2 ? "#7d8ce6" : c}"/>`; }
         } else if (kind === "monarda") {

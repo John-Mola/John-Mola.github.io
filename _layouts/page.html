@@ -2,7 +2,7 @@
 layout: default
 ---
 <div class="map paper" id="map">
-  <svg id="topo" aria-hidden="true"></svg>
+  <canvas id="topo" aria-hidden="true"></canvas>
   <div class="sheet-top"><a class="back" href="{{ '/' | relative_url }}">← {{ site.title }}</a></div>
   <article class="sheet">
     {%- if page.title and page.title != "" %}<h1>{{ page.title }}</h1>{% endif %}
