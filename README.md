@@ -23,8 +23,8 @@ tags: [bees, teaching]
 ---
 ```
 
-Older standalone pages (`Bio.md`, `Research.md`, `pubs.md`, …) still build in the new style so their
-old links keep working, but nothing on the home page links to them.
+Unfinished posts can sit in `_drafts/`; they aren't published until moved into `_posts/` with a date
+in the filename. Everything from the old site (pages, PDFs, images) is on the `old-site` branch.
 
 ## Preview on your computer
 

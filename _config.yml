@@ -37,6 +37,5 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
-  - John-Mola.github.io.Rproj
   - .Rproj.user
   - vendor
