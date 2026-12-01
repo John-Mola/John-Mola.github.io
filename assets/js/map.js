@@ -211,15 +211,14 @@
         return g;
       };
       const kindOf = id => kinds[id] || ["cone", "#b0368a"];
-      // disc golf basket, centred on the chains; pole runs down to the ground
+      // disc golf basket, centred on the chains: flat shapes, no outlines, like the flowers
       const basket = () => {
-        let g = `<ellipse cx="0" cy="54" rx="22" ry="5" fill="rgba(42,32,23,.18)"/>`;
-        g += `<line x1="0" y1="-44" x2="0" y2="54" stroke="#4a4f55" stroke-width="4" stroke-linecap="round"/>`;
-        g += `<path d="M-30 8 h60 l-8 17 h-44z" fill="#a9b0b7" stroke="#4a4f55" stroke-width="2" stroke-linejoin="round"/>`;
-        g += `<path d="M-30 8 h60" stroke="#f2c200" stroke-width="3"/>`;
-        for (let i = -4; i <= 4; i++) g += `<path d="M${i * 5} -38 Q ${i * 3.4} -16 ${i * 2.4} 6" fill="none" stroke="#7c838b" stroke-width="1.4"/>`;
-        g += `<ellipse cx="0" cy="-40" rx="23" ry="6.5" fill="#f2c200" stroke="#4a4f55" stroke-width="2"/>`;
-        g += `<ellipse cx="0" cy="6" rx="9" ry="2.5" fill="none" stroke="#7c838b" stroke-width="1.4"/>`;
+        let g = `<ellipse cx="0" cy="58" rx="24" ry="4.5" fill="rgba(42,32,23,.18)"/>`;
+        g += `<rect x="-2.5" y="-46" width="5" height="104" rx="2" fill="#5f666d"/>`;
+        for (let i = -3; i <= 3; i++) g += `<line x1="${i * 6}" y1="-40" x2="${i * 1.6}" y2="6" stroke="#aeb6bd" stroke-width="2.2" stroke-linecap="round"/>`;
+        g += `<rect x="-22" y="-48" width="44" height="9" rx="4.5" fill="#f2c200"/>`;
+        g += `<path d="M-28 10 h56 l-7 20 h-42z" fill="#a9b1b8"/>`;
+        g += `<rect x="-29" y="7" width="58" height="6" rx="3" fill="#f2c200"/>`;
         return g;
       };
 
