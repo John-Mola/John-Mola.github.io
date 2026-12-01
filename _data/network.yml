@@ -2,11 +2,13 @@
 # intro: optional sentence above the list
 # items: title is required; url and note are optional
 items:
-  - title: MolaLab.org
-    url: https://molalab.org
+  - title: frsbeelab.org
+    url: https://frsbeelab.org
+    note: Our lab's website (molalab.org also works!)
   - title: Medium
     url: https://medium.com/@johnmola
-  - title: Lorem ipsum
-    url: "#network"
-  - title: Dolor sit amet
-    url: "#network"
+    note: I sometimes write on Medium
+  # - title: Lorem ipsum
+  #   url: "#network"
+  # - title: Dolor sit amet
+  #   url: "#network"

@@ -2,23 +2,25 @@
 layout: home
 title: John Mola
 # One line under your name at the top of the page
-tagline: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+tagline: Assistant Professor, Colorado State University
 # Small pointer to the lab site, under the tagline
-lab_prompt: Looking for my lab's website?
-lab_label: MolaLab.org
-lab_url: https://molalab.org
+lab_prompt: Looking for our lab's website?
+lab_label: frsbeelab.org
+lab_url: https://frsbeelab.org
 # Shown at the top of each card, in order: About, Writing, Science, Speaking, Side Projects, Network
 coords:
-  - "00.0000° N, 000.0000° W"
-  - "00.0000° N, 000.0000° W"
-  - "00.0000° N, 000.0000° W"
-  - "00.0000° N, 000.0000° W"
-  - "00.0000° N, 000.0000° W"
-  - "00.0000° N, 000.0000° W"
+  - 40°33′42.7″N 105°05′05.3″W
+  - 38°32′12.8″N 121°47′14.9″W
+  - 40°52′27.1″N 124°04′41.0″W
+  - 41°48′52.1″N 91°41′52.6″W
+  - 38°57′39.8″N 106°59′26.0″W
+  - 30°08′38.9″N 84°41′56.4″W
 ---
 
 <!-- Your bio goes here, in plain Markdown. It appears in the About card. -->
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+I have a particular fondness for bumble bees.
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+Professionally, I am an Assistant Professor at Colorado State University where I run the Forest and Rangeland Stewardship Bee Ecology and Entomology Lab - or FRSBEE Lab. Check us out at [frsbeelab.org](https://frsbeelab.org). 
+
+For fun, I am an enthusiast of all forms of frisbee. Disc golf, mainly, but I used to be an avid Ultimate player, as well. I have a spouse, two cats, and a dog - all of which I am a huge fan of. 

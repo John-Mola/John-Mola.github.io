@@ -1,10 +1,10 @@
 # Side Projects card on the home page.
 # intro: optional sentence above the list
 # items: title is required; url and note are optional
-intro: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+intro: More soon - but for now, I offer you a defunct and outdated disc golf project. 
 items:
-  - title: Lorem ipsum dolor
-    url: "#projects"
-    note: Lorem ipsum
-  - title: Sit amet consectetur
-    url: "#projects"
+  - title: Disc Golf Data
+    url: "https://discgolfdata.com/"
+    note: A website I made over winter during covid to do some data analysis in R with disc golf data. 
+  # - title: Sit amet consectetur
+  #   url: "#projects"

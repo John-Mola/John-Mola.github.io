@@ -1,12 +1,12 @@
 # Science card on the home page.
 # intro: optional sentence above the list
 # items: title is required; url and note are optional
-intro: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+intro: More to come, for now, check out the lab website!
 items:
-  - title: Lorem ipsum dolor sit amet
-    url: "#science"
-    note: Lorem ipsum
-  - title: Consectetur adipiscing elit
-    url: "#science"
-  - title: Sed do eiusmod tempor
-    url: "#science"
+  - title: frsbeelab.org
+    url: "https://frsbeelab.org"
+  #   note: Lorem ipsum
+  # - title: Consectetur adipiscing elit
+  #   url: "#science"
+  # - title: Sed do eiusmod tempor
+  #   url: "#science"

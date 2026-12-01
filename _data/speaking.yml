@@ -1,11 +1,11 @@
 # Speaking card on the home page (the full speaker page is speaking/index.html).
 # intro: optional sentence above the list
 # items: title is required; url and note are optional
-intro: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-items:
-  - title: Trolley Problems and Pollinator Conservation
-    url: /speaking/#trolley
-  - title: The Rusty Patched Bumble Bee
-    url: /speaking/#rpbb
-  - title: Lawns, Bees and What People Want
-    url: /speaking/#lawns
+intro: More soon, but I get a lot of speaking requests and wanted to have a common page for different options. For now, just email me if you want to set something up. john.mola[at]colostate.edu
+# items:
+#   - title: Trolley Problems and Pollinator Conservation
+#     url: /speaking/#trolley
+#   - title: The Rusty Patched Bumble Bee
+#     url: /speaking/#rpbb
+#   - title: Lawns, Bees and What People Want
+#     url: /speaking/#lawns
