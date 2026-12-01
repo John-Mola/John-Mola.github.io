@@ -53,7 +53,9 @@ layout: default
     <div class="fix"><span>{{ page.coords[3] }}</span></div>
     <h2>Speaking</h2>
     {% include linklist.html data=site.data.speaking %}
+    {%- if page.speaking_page %}
     <a class="more" href="{{ '/speaking/' | relative_url }}">Talks, fees and booking →</a>
+    {%- endif %}
   </div></section>
 
   <section class="stop" id="projects"><span class="pin"></span><div class="card">

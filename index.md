@@ -7,6 +7,8 @@ tagline: Assistant Professor, Colorado State University
 lab_prompt: Looking for our lab's website?
 lab_label: frsbeelab.org
 lab_url: https://frsbeelab.org
+# Set to true once speaking/index.html has real text (and set published: true there)
+speaking_page: false
 # Shown at the top of each card, in order: About, Writing, Science, Speaking, Side Projects, Network
 coords:
   - 40°33′42.7″N 105°05′05.3″W

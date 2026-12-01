@@ -3,3 +3,10 @@
 .RData
 .Ruserdata
 .DS_Store
+# Jekyll build output and local-only files
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+Gemfile.lock
+*.Rproj

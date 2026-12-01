@@ -2,6 +2,9 @@
 layout: default
 title: Speaking
 permalink: /speaking/
+# Still placeholder text: not built into the live site until this is true.
+# Also set speaking_page: true in index.md so the home page links here.
+published: false
 ---
 {%- comment -%}
   Speaker page. Each talk is a section with class "stop"; its id must match an entry in map-config at the bottom.
@@ -81,6 +84,10 @@ permalink: /speaking/
   <section class="stop" id="book"><span class="pin"></span><div class="card">
     <div class="fix"><span>End of track</span></div>
     <h2>Book a Talk</h2>
+    <p><b>Coming soon.</b> For now, email me to set something up: john.mola[at]colostate.edu</p>
+{%- comment %}
+  Booking form, switched off until it's connected to a form service (e.g. Formspree).
+  To bring it back, delete this comment wrapper and the "Coming soon" line above.
     <p class="note">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
     <form id="bookForm" novalidate>
       <div class="row">
@@ -110,6 +117,7 @@ permalink: /speaking/
       <button class="btn go" type="submit">Send request</button>
       <p class="sent" id="sent" role="status">Not connected yet: nothing was sent.</p>
     </form>
+{% endcomment %}
   </div></section>
 
   <p class="mark">Placeholder text throughout</p>
@@ -125,12 +133,13 @@ permalink: /speaking/
   // "Ask about this talk" picks the talk in the form and jumps to booking
   const talkSel = document.getElementById("f-talk");
   for (const b of document.querySelectorAll(".ask")) b.addEventListener("click", () => {
-    talkSel.value = b.dataset.talk;
+    if (talkSel) talkSel.value = b.dataset.talk;
     document.getElementById("book").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
-    setTimeout(() => document.getElementById("f-name").focus({preventScroll: true}), reduce ? 0 : 600);
+    const nameField = document.getElementById("f-name");
+    if (nameField) setTimeout(() => nameField.focus({preventScroll: true}), reduce ? 0 : 600);
   });
   const form = document.getElementById("bookForm"), sent = document.getElementById("sent");
-  form.addEventListener("submit", e => {
+  if (form) form.addEventListener("submit", e => {
     e.preventDefault();
     const bad = [...form.querySelectorAll("[required]")].find(i => !i.value.trim() || (i.type === "email" && !i.checkValidity()));
     if (bad) { bad.focus(); sent.textContent = "Please fill in your name and a valid email."; }
