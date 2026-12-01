@@ -5,10 +5,10 @@ layout: default
   Home page. The words live elsewhere so you rarely need to touch this file:
     About card       -> body of index.md
     Writing card     -> newest posts in _posts/
-    Science, Side Projects, Network -> _data/science.yml, _data/projects.yml, _data/network.yml
-    Fix coordinates  -> "coords" in index.md
+    Science, Speaking, Side Projects, Network -> _data/science.yml, _data/speaking.yml, _data/projects.yml, _data/network.yml
+    Coordinates      -> "coords" in index.md
 {%- endcomment -%}
-<nav class="routebar" id="routebar" aria-label="Sections"><div class="in"><a class="me" href="#start">{{ site.title }}</a><ol id="routeList"></ol><a class="btn go" href="{{ '/speaking/' | relative_url }}">Speaking</a></div></nav>
+<nav class="routebar" id="routebar" aria-label="Sections"><div class="in"><a class="me" href="#start">{{ site.title }}</a><ol id="routeList"></ol></div></nav>
 <div class="map" id="map">
 {% include map-layers.html %}
 
@@ -16,23 +16,24 @@ layout: default
     <div class="intro">
       <h1>{{ site.title }}</h1>
       <p>{{ page.tagline }}</p>
-      <div class="legend"><span><i></i>Flight track</span><span><b></b>Fix</span></div>
-      <div class="btns"><a class="btn go" href="{{ '/speaking/' | relative_url }}">Speaking</a>{% if page.lab_url %}<a class="btn" href="{{ page.lab_url }}">{{ page.lab_label }}</a>{% endif %}</div>
+      {%- if page.lab_url %}
+      <a class="labnote" href="{{ page.lab_url }}"><span>{{ page.lab_prompt }}</span><b>{{ page.lab_label }} →</b></a>
+      {%- endif %}
     </div>
     <nav class="inset" id="inset" aria-label="All sections">
-      <div class="cap"><span>Full track</span><span>5 fixes</span></div>
+      <div class="cap"><span>On this page</span></div>
       <svg id="mini" viewBox="0 0 400 250"></svg>
     </nav>
   </header>
 
   <section class="stop" id="about"><span class="pin"></span><div class="card">
-    <div class="fix"><span class="n">Fix 01</span><span>{{ page.coords[0] }}</span></div>
+    <div class="fix"><span>{{ page.coords[0] }}</span></div>
     <h2>About</h2>
     {{ content }}
   </div></section>
 
   <section class="stop" id="writing"><span class="pin"></span><div class="card">
-    <div class="fix"><span class="n">Fix 02</span><span>{{ page.coords[1] }}</span></div>
+    <div class="fix"><span>{{ page.coords[1] }}</span></div>
     <h2>Writing</h2>
     <ul>
       {%- for post in site.posts limit: 3 %}
@@ -43,19 +44,26 @@ layout: default
   </div></section>
 
   <section class="stop" id="science"><span class="pin"></span><div class="card">
-    <div class="fix"><span class="n">Fix 03</span><span>{{ page.coords[2] }}</span></div>
+    <div class="fix"><span>{{ page.coords[2] }}</span></div>
     <h2>Science</h2>
     {% include linklist.html data=site.data.science %}
   </div></section>
 
+  <section class="stop" id="speaking"><span class="pin"></span><div class="card">
+    <div class="fix"><span>{{ page.coords[3] }}</span></div>
+    <h2>Speaking</h2>
+    {% include linklist.html data=site.data.speaking %}
+    <a class="more" href="{{ '/speaking/' | relative_url }}">Talks, fees and booking →</a>
+  </div></section>
+
   <section class="stop" id="projects"><span class="pin"></span><div class="card">
-    <div class="fix"><span class="n">Fix 04</span><span>{{ page.coords[3] }}</span></div>
+    <div class="fix"><span>{{ page.coords[4] }}</span></div>
     <h2>Side Projects</h2>
     {% include linklist.html data=site.data.projects %}
   </div></section>
 
   <section class="stop" id="network"><span class="pin"></span><div class="card">
-    <div class="fix"><span class="n">Fix 05</span><span>{{ page.coords[4] }}</span></div>
+    <div class="fix"><span>{{ page.coords[5] }}</span></div>
     <h2>Network</h2>
     {% include linklist.html data=site.data.network %}
   </div></section>
@@ -64,6 +72,6 @@ layout: default
 </div>
 
 <script id="map-config" type="application/json">
-{"order": [["about","About"],["writing","Writing"],["science","Science"],["projects","Side Projects"],["network","Network"]],
- "kinds": {"about":["cone","#b0368a"],"writing":["sun","#e6a400"],"science":["monarda","#d23a3a"],"projects":["lupine","#4b5fd1"],"network":["columbine","#7d5cc9"]}}
+{"order": [["about","About"],["writing","Writing"],["science","Science"],["speaking","Speaking"],["projects","Side Projects"],["network","Network"]],
+ "kinds": {"about":["cone","#b0368a"],"writing":["sun","#e6a400"],"science":["monarda","#d23a3a"],"speaking":["rose","#e57fa3"],"projects":["lupine","#4b5fd1"],"network":["columbine","#7d5cc9"]}}
 </script>

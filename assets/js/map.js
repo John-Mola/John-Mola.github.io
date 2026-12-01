@@ -120,6 +120,12 @@
           const n = kind === "aster" ? 18 : kind === "sun" ? 16 : 12, pl = kind === "aster" ? 15 : 24, pw = kind === "aster" ? 3.2 : 7;
           for (let i = 0; i < n; i++) g += `<ellipse cx="0" cy="${-pl * s * .75}" rx="${pw * s}" ry="${pl * s * .55}" fill="${c}" transform="rotate(${i * 360 / n})"/>`;
           g += `<circle r="${(kind === "sun" ? 14 : kind === "cone" ? 11 : 6) * s}" fill="${kind === "sun" ? "#5a3412" : kind === "cone" ? "#c9611a" : "#f2c200"}"/>`;
+        } else if (kind === "rose") {
+          // wild rose: five broad rounded petals, pale centre, ring of yellow stamens
+          for (let i = 0; i < 5; i++) g += `<circle cx="0" cy="${-12 * s}" r="${11 * s}" fill="${c}" stroke="#c45a80" stroke-width="${.7 * s}" transform="rotate(${i * 72})"/>`;
+          g += `<circle r="${8 * s}" fill="#fbe3ec"/>`;
+          for (let i = 0; i < 12; i++) g += `<circle cx="0" cy="${-6 * s}" r="${1.6 * s}" fill="#e0a800" transform="rotate(${i * 30})"/>`;
+          g += `<circle r="${3 * s}" fill="#f2c200"/>`;
         } else if (kind === "columbine") {
           // Colorado blue columbine: five violet sepals behind five white petals, yellow centre
           for (let i = 0; i < 5; i++) g += `<ellipse cx="0" cy="${-16 * s}" rx="${6 * s}" ry="${13 * s}" fill="${c}" transform="rotate(${i * 72})"/>`;

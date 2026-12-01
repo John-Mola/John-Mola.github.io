@@ -37,10 +37,10 @@ img{max-width:100%;height:auto}
 .hero{position:relative;z-index:2;min-height:min(86vh,760px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,4vw,56px);padding:56px 0 70px}
 .intro{display:grid;gap:14px}
 .hero p{margin:0;color:var(--soft);font-size:19px;max-width:36ch}
-.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--soft);margin-top:4px}
-.legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.legend i{display:inline-block;width:28px;height:4px;background:var(--track);border-radius:2px}
-.legend b{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid var(--track);background:var(--bg)}
+.labnote{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;justify-self:start;margin-top:6px;padding:10px 16px;background:var(--card);border:2px solid var(--edge);border-radius:4px;box-shadow:4px 4px 0 var(--contour);text-decoration:none;color:var(--soft);font-size:16px}
+.labnote b{color:var(--track);white-space:nowrap}
+.labnote:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--contour)}
+.labnote:hover b{text-decoration:underline}
 .back{font-size:15px;color:var(--soft);text-decoration:none;font-weight:600}
 .back:hover{color:var(--track)}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
