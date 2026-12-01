@@ -63,8 +63,8 @@
       const veg = document.createElement("canvas");
       veg.width = cols; veg.height = rows;
       const vctx = veg.getContext("2d"), img = vctx.createImageData(cols, rows);
-      const vegAt = lo + (hi - lo) * .62;
-      for (let i = 0; i < g.length; i++) if (g[i] > vegAt) { img.data[i * 4 + 3] = Math.min(255, 140 + (g[i] - vegAt) / (hi - vegAt) * 115); }
+      const vegAt = lo + (hi - lo) * .56;
+      for (let i = 0; i < g.length; i++) if (g[i] > vegAt) { img.data[i * 4 + 3] = Math.min(255, 150 + (g[i] - vegAt) / (hi - vegAt) * 105); }
       vctx.putImageData(img, 0, 0);
       vctx.globalCompositeOperation = "source-in";
       vctx.fillStyle = cssColor("--veg"); vctx.fillRect(0, 0, cols, rows);

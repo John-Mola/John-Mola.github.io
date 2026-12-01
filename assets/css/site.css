@@ -1,20 +1,20 @@
 /* johnmola.com
    VOICE: crisp field-map, confident, a little playful.
    IDEA: a radio-tracked bee forages across a topo map; each section is a flower patch where it was fixed.
-   COLOUR and TYPE: tan map paper, brown contours, signal orange-red track, deep ink; JetBrains Mono throughout (800 titles), like a data notebook.
+   COLOUR and TYPE: field-tan map paper, green high ground, brown contours, signal orange-red track, deep ink; JetBrains Mono throughout (800 titles), like a data notebook.
    Shared by every page: home, speaking, writing, posts and plain pages. */
 
 /* Always the light tan map, even when the visitor's computer is in dark mode. */
 :root{color-scheme:light;
-  --bg:light-dark(#e6dcc6,#1b1611);
-  --ink:light-dark(#2a2017,#efe6d6);
-  --soft:light-dark(#6c5b47,#b9a88f);
-  --contour:light-dark(rgba(133,86,40,.34),rgba(214,170,115,.2));
-  --index:light-dark(rgba(116,70,28,.55),rgba(222,176,118,.34));
-  --veg:light-dark(rgba(120,140,80,.18),rgba(120,150,90,.12));
-  --track:light-dark(#e2451b,#ff6a3d);
-  --card:light-dark(#fbf7ee,#241e17);
-  --edge:light-dark(#2a2017,#4a3d2e)}
+  --bg:#dccfb3;
+  --ink:#2a2017;
+  --soft:#5f4f3c;
+  --contour:rgba(120,76,34,.38);
+  --index:rgba(100,60,22,.6);
+  --veg:rgba(92,140,58,.34);
+  --track:#e2451b;
+  --card:#fbf7ee;
+  --edge:#2a2017}
 :root{--font:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -63,7 +63,7 @@ img{max-width:100%;height:auto}
 .inset .hit{fill:transparent}
 
 /* ---------- sticky route bar ---------- */
-.routebar{position:fixed;top:0;left:0;right:0;z-index:20;background:light-dark(rgba(230,220,198,.94),rgba(27,22,17,.94));backdrop-filter:blur(6px);
+.routebar{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(220,207,179,.94);backdrop-filter:blur(6px);
   border-bottom:2px solid var(--edge);transform:translateY(-110%);transition:transform .25s ease}
 .routebar.show{transform:none}
 .routebar .in{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);display:flex;align-items:center;gap:18px}
