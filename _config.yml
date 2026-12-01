@@ -30,7 +30,10 @@ defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
   - scope: { path: "" }
-    values: { layout: page }
+    values:
+      layout: page
+      # picture shown when a link to the site is shared (posts with their own image use that instead)
+      image: /img/social.png
 
 exclude:
   - CNAME

@@ -8,6 +8,10 @@ items:
   - title: Medium
     url: https://medium.com/@johnmola
     note: I sometimes write on Medium
+  - title: Google Scholar
+    url: "https://scholar.google.com/citations?user=r9e-7i0AAAAJ&hl=en"
+  - title: ORCID
+    url: https://orcid.org/0000-0002-5394-9071
   # - title: Lorem ipsum
   #   url: "#network"
   # - title: Dolor sit amet

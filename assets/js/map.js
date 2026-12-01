@@ -211,6 +211,17 @@
         return g;
       };
       const kindOf = id => kinds[id] || ["cone", "#b0368a"];
+      // disc golf basket, centred on the chains; pole runs down to the ground
+      const basket = () => {
+        let g = `<ellipse cx="0" cy="54" rx="22" ry="5" fill="rgba(42,32,23,.18)"/>`;
+        g += `<line x1="0" y1="-44" x2="0" y2="54" stroke="#4a4f55" stroke-width="4" stroke-linecap="round"/>`;
+        g += `<path d="M-30 8 h60 l-8 17 h-44z" fill="#a9b0b7" stroke="#4a4f55" stroke-width="2" stroke-linejoin="round"/>`;
+        g += `<path d="M-30 8 h60" stroke="#f2c200" stroke-width="3"/>`;
+        for (let i = -4; i <= 4; i++) g += `<path d="M${i * 5} -38 Q ${i * 3.4} -16 ${i * 2.4} 6" fill="none" stroke="#7c838b" stroke-width="1.4"/>`;
+        g += `<ellipse cx="0" cy="-40" rx="23" ry="6.5" fill="#f2c200" stroke="#4a4f55" stroke-width="2"/>`;
+        g += `<ellipse cx="0" cy="6" rx="9" ry="2.5" fill="none" stroke="#7c838b" stroke-width="1.4"/>`;
+        return g;
+      };
 
       // scroll progress along the planned route
       let prog = 0;
@@ -241,6 +252,14 @@
           pts.push([x, y]);
           fixes.push({id: p.closest(".stop").id, x, y});
         }
+        // optional disc golf basket where the track ends (home page: "basket": true in map-config)
+        let basketAt = null;
+        const mark = cfg.basket && map.querySelector(".mark");
+        if (mark) {
+          const r = mark.getBoundingClientRect();
+          basketAt = [narrow ? 30 : W * .5, r.top - mr.top - 74];
+          pts.push(basketAt);
+        }
         let d = `M${pts[0][0]},${pts[0][1]}`;
         for (let i = 1; i < pts.length; i++) {
           const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
@@ -255,7 +274,7 @@
         flowersG.innerHTML = fixes.map(f => {
           const [k, c] = kindOf(f.id);
           return `<g transform="translate(${f.x.toFixed(1)},${f.y.toFixed(1)})"><circle r="${34 * s}" fill="var(--bg)" stroke="var(--track)" stroke-width="2.5" stroke-dasharray="4 5"/>${head(k, c, s)}</g>`;
-        }).join("");
+        }).join("") + (basketAt ? `<g transform="translate(${basketAt[0].toFixed(1)},${basketAt[1].toFixed(1)}) scale(${narrow ? .8 : 1.1})">${basket()}</g>` : "");
         updateTrack();
         if (!B.init && len) { const p = track.getPointAtLength(0); B.x = p.x; B.y = p.y; B.init = true; }
         if (reduce) placeStill();
@@ -340,6 +359,44 @@
         return [p.x + Math.sin(B.t * .9) * 26 * r, p.y + Math.cos(B.t * 1.3) * 18 * r];
       };
       const F = {key: null, on: 0, spot: null, next: 0, amt: 0};
+      let chase = null;   // {x, y, until}: the bee goes after a thrown disc
+
+      // easter egg: click the name to throw a disc across the map (right-hand backhand: slight turn, then fade)
+      const thrower = document.querySelector(".thrower");
+      let flying = false;
+      if (thrower && !reduce) thrower.addEventListener("click", () => {
+        if (flying || !len) return;
+        flying = true;
+        const mr = map.getBoundingClientRect(), tr = thrower.getBoundingClientRect();
+        const sx = tr.right - mr.left + 10, sy = tr.top - mr.top + tr.height * .55;
+        const reach = Math.min(W - sx - 70, Math.max(260, W * .6));
+        const ex = sx + reach, ey = sy + 70;
+        const p1 = [sx + reach * .35, sy - 70], p2 = [sx + reach * .85, sy - 95];
+        const at = t => {
+          const u = 1 - t;
+          return [u*u*u*sx + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*ex, u*u*u*sy + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*ey];
+        };
+        const disc = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        disc.innerHTML = `<ellipse class="sh" rx="15" ry="5" fill="rgba(42,32,23,.22)"/><g class="d"><ellipse rx="15" ry="5.5" fill="#e2451b" stroke="#8f2a0b" stroke-width="1.2"/><ellipse rx="10" ry="3.4" fill="#f2683a"/><rect class="spin" x="-1.2" y="-4.5" width="2.4" height="9" rx="1" fill="#fff4ea"/></g>`;
+        beeSvg.insertBefore(disc, bee);
+        const sh = disc.querySelector(".sh"), body = disc.querySelector(".d"), spin = disc.querySelector(".spin");
+        const T = 1700, start = performance.now();
+        const step = now => {
+          const k = Math.min(1, (now - start) / T), t = 1 - Math.pow(1 - k, 2.4);
+          const [x, y] = at(t), lift = Math.sin(Math.PI * k) * 26;
+          disc.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+          body.setAttribute("transform", `translate(0,${(-lift).toFixed(1)}) rotate(${(-10 + 18 * k).toFixed(1)}) scale(${(1 + lift / 60).toFixed(3)})`);
+          sh.setAttribute("transform", `scale(${(1 - lift / 70).toFixed(3)})`);
+          spin.setAttribute("transform", `translate(${(Math.sin(now / 35) * 11).toFixed(1)},0)`);
+          chase = {x, y: y - lift, until: now + 1800};
+          if (k < 1) requestAnimationFrame(step);
+          else setTimeout(() => {
+            disc.style.transition = "opacity .4s"; disc.style.opacity = "0";
+            setTimeout(() => { disc.remove(); flying = false; }, 450);
+          }, 2600);
+        };
+        requestAnimationFrame(step);
+      });
       const tick = () => {
         requestAnimationFrame(tick);
         if (!len || !B.init) return;
@@ -353,7 +410,10 @@
         F.on = close ? F.on + 1 : 0;
         F.amt += ((F.on > 12 ? 1 : 0) - F.amt) * .15;
         let tx, ty, ease;
-        if (F.amt > .5) {
+        if (chase && now < chase.until) {
+          tx = chase.x - 18; ty = chase.y - 22; ease = .06;
+          F.amt = 0; F.on = 0;
+        } else if (F.amt > .5) {
           if (!F.spot || now > F.next) {
             const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * fl.r;
             F.spot = [Math.cos(a) * d, Math.sin(a) * d * .7 - 6];
