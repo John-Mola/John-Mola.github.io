@@ -4,7 +4,8 @@
    COLOUR and TYPE: tan map paper, brown contours, signal orange-red track, deep ink; JetBrains Mono throughout (800 titles), like a data notebook.
    Shared by every page: home, speaking, writing, posts and plain pages. */
 
-:root{color-scheme:light dark;
+/* Always the light tan map, even when the visitor's computer is in dark mode. */
+:root{color-scheme:light;
   --bg:light-dark(#e6dcc6,#1b1611);
   --ink:light-dark(#2a2017,#efe6d6);
   --soft:light-dark(#6c5b47,#b9a88f);
@@ -15,7 +16,7 @@
   --card:light-dark(#fbf7ee,#241e17);
   --edge:light-dark(#2a2017,#4a3d2e)}
 :root{--font:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font);overflow-x:clip}
