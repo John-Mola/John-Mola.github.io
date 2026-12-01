@@ -114,12 +114,81 @@
       const pal = {k: "#12181b", y: "#f2c200", o: "#c65a1e", w: "#d4ecff", e: "#fff"};
       bee.innerHTML = `<g transform="translate(-24,-15) scale(3)">` + art.flatMap((r, y) => [...r].map((c, x) => pal[c] ? `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${pal[c]}"/>` : "")).join("") + "</g>";
 
+      const R = n => n.toFixed(2);
       const head = (kind, c, s) => {
         let g = "";
         if (kind === "cone" || kind === "sun" || kind === "aster") {
           const n = kind === "aster" ? 18 : kind === "sun" ? 16 : 12, pl = kind === "aster" ? 15 : 24, pw = kind === "aster" ? 3.2 : 7;
           for (let i = 0; i < n; i++) g += `<ellipse cx="0" cy="${-pl * s * .75}" rx="${pw * s}" ry="${pl * s * .55}" fill="${c}" transform="rotate(${i * 360 / n})"/>`;
           g += `<circle r="${(kind === "sun" ? 14 : kind === "cone" ? 11 : 6) * s}" fill="${kind === "sun" ? "#5a3412" : kind === "cone" ? "#c9611a" : "#f2c200"}"/>`;
+        } else if (kind === "thistle") {            // Carduus nutans: nodding head, spiny green bracts, purple brush
+          g += `<g transform="rotate(-14)">`;
+          for (let i = 0; i < 26; i++) {
+            const a = (-78 + i * 156 / 25) * Math.PI / 180, r = (22 + (i % 3) * 3) * s;
+            g += `<line x1="0" y1="${R(-2 * s)}" x2="${R(Math.sin(a) * r)}" y2="${R(-2 * s - Math.cos(a) * r)}" stroke="${i % 2 ? c : "#d469a9"}" stroke-width="${R(2.4 * s)}" stroke-linecap="round"/>`;
+          }
+          g += `<ellipse cx="0" cy="${R(-1 * s)}" rx="${R(12 * s)}" ry="${R(4 * s)}" fill="#8a2a6a"/>`;
+          g += `<ellipse cx="0" cy="${R(8 * s)}" rx="${R(13 * s)}" ry="${R(11 * s)}" fill="#5f7d3a"/>`;
+          for (let row = 0; row < 3; row++) for (let k = -3; k <= 3; k++) {
+            const x = k * 4 * s + (row % 2) * 2 * s, y = (3 + row * 5) * s;
+            if (Math.abs(x) > (12 - row * 2) * s) continue;
+            g += `<path d="M${R(x - 2 * s)} ${R(y)} L${R(x)} ${R(y - 5 * s)} L${R(x + 2 * s)} ${R(y)} Z" fill="#7f9b50" stroke="#3f5a24" stroke-width="${R(.5 * s)}"/>`;
+          }
+          for (let k = 0; k < 9; k++) {
+            const a = (110 + k * 17.5) * Math.PI / 180, x = Math.cos(a) * 13 * s, y = 8 * s + Math.sin(a) * 11 * s;
+            g += `<line x1="${R(x)}" y1="${R(y)}" x2="${R(x * 1.35)}" y2="${R(8 * s + (y - 8 * s) * 1.35)}" stroke="#3f5a24" stroke-width="${R(1 * s)}" stroke-linecap="round"/>`;
+          }
+          g += `</g>`;
+        } else if (kind === "bergamot") {    // Monarda fistulosa: ragged pom of lavender two-lipped tubes
+          for (let i = 0; i < 6; i++) g += `<ellipse cx="0" cy="${R(-13 * s)}" rx="${R(4 * s)}" ry="${R(9 * s)}" fill="#cdb7c4" transform="rotate(${i * 60 + 30})"/>`;
+          for (let i = 0; i < 16; i++) {
+            const rot = i * 22.5 + (i % 2) * 6;
+            g += `<g transform="rotate(${rot})"><path d="M0 0 Q ${R(5 * s)} ${R(-12 * s)} ${R(2 * s)} ${R(-23 * s)}" stroke="${c}" stroke-width="${R(3.6 * s)}" fill="none" stroke-linecap="round"/>`
+              + `<path d="M${R(2 * s)} ${R(-23 * s)} q ${R(-4 * s)} ${R(-3 * s)} ${R(-6 * s)} ${R(1 * s)}" stroke="#a979c9" stroke-width="${R(1.6 * s)}" fill="none" stroke-linecap="round"/></g>`;
+          }
+          g += `<circle r="${R(8 * s)}" fill="#8b6b7f"/>`;
+        } else if (kind === "rabbitbrush") { // Ericameria nauseosa: dome of tiny yellow heads on grey-green twigs
+          for (let i = 0; i < 7; i++) { const x = (-15 + i * 5) * s; g += `<path d="M0 ${R(26 * s)} Q ${R(x * .3)} ${R(12 * s)} ${R(x)} ${R(-4 * s)}" stroke="#8a9a7b" stroke-width="${R(1.8 * s)}" fill="none" stroke-linecap="round"/>`; }
+          for (let i = 0; i < 6; i++) { const x = (-14 + i * 5.6) * s; g += `<path d="M${R(x * .5)} ${R(12 * s)} l ${R((i % 2 ? 5 : -5) * s)} ${R(-3 * s)}" stroke="#a7b59a" stroke-width="${R(2.2 * s)}" stroke-linecap="round"/>`; }
+          seed = 5;
+          const pts = [];
+          for (let i = 0; i < 46; i++) {
+            const a = rnd() * Math.PI, rr = Math.sqrt(rnd());
+            pts.push([Math.cos(a) * 21 * rr * s, (-2 - Math.sin(a) * 22 * rr) * s, (2.2 + rnd() * 1.4) * s]);
+          }
+          pts.sort((p, q) => p[1] - q[1]);
+          for (const [x, y, r] of pts) g += `<circle cx="${R(x)}" cy="${R(y)}" r="${R(r)}" fill="${c}" stroke="#b98a10" stroke-width="${R(.5 * s)}"/>`;
+        } else if (kind === "echinacea") {  // Echinacea purpurea: long drooping pink petals, spiny orange-brown cone
+          for (let i = 0; i < 14; i++) g += `<g transform="rotate(${i * 360 / 14})"><path d="M0 ${R(-9 * s)} C ${R(-6 * s)} ${R(-16 * s)} ${R(-5 * s)} ${R(-26 * s)} 0 ${R(-30 * s)} C ${R(5 * s)} ${R(-26 * s)} ${R(6 * s)} ${R(-16 * s)} 0 ${R(-9 * s)}Z" fill="${c}"/><line x1="0" y1="${R(-11 * s)}" x2="0" y2="${R(-26 * s)}" stroke="#a54a86" stroke-width="${R(.6 * s)}"/></g>`;
+          g += `<circle r="${R(12.5 * s)}" fill="#8f3f12"/>`;
+          for (let i = 0; i < 44; i++) { const r = Math.sqrt(i / 44) * 11.5 * s, a = i * 2.39996; g += `<circle cx="${R(Math.cos(a) * r)}" cy="${R(Math.sin(a) * r)}" r="${R(1.25 * s)}" fill="${i % 3 ? "#e0741c" : "#f2a33a"}"/>`; }
+        } else if (kind === "helianthus") { // Helianthus annuus: two rows of yellow rays, seed-spiral disk
+          for (let i = 0; i < 20; i++) g += `<ellipse cx="0" cy="${R(-21 * s)}" rx="${R(5.4 * s)}" ry="${R(10.5 * s)}" fill="#d99a00" transform="rotate(${i * 18 + 9})"/>`;
+          for (let i = 0; i < 20; i++) g += `<ellipse cx="0" cy="${R(-20 * s)}" rx="${R(5 * s)}" ry="${R(9.5 * s)}" fill="${c}" transform="rotate(${i * 18})"/>`;
+          g += `<circle r="${R(14 * s)}" fill="#4a2a0f"/>`;
+          for (let i = 0; i < 70; i++) { const r = Math.sqrt(i / 70) * 13 * s, a = i * 2.39996; g += `<circle cx="${R(Math.cos(a) * r)}" cy="${R(Math.sin(a) * r)}" r="${R(.95 * s)}" fill="${i < 20 ? "#9a6a1e" : "#6e4318"}"/>`; }
+        } else if (kind === "cleome") {     // Cleome serrulata: pink four-petal flowers with long sweeping stamens
+          const fl = [];
+          for (let i = 0; i < 13; i++) { const r = Math.sqrt((i + .5) / 13) * 13 * s, a = i * 2.39996; fl.push([Math.cos(a) * r, Math.sin(a) * r]); }
+          for (const [x, y] of fl) {
+            const a0 = Math.atan2(y, x);
+            for (let k = -1; k <= 1; k++) {
+              const a = a0 + k * .35, L = (11 + Math.abs(k) * 2) * s;
+              const ex = x + Math.cos(a) * L, ey = y + Math.sin(a) * L;
+              g += `<path d="M${R(x)} ${R(y)} Q ${R(x + Math.cos(a + .3) * L * .6)} ${R(y + Math.sin(a + .3) * L * .6)} ${R(ex)} ${R(ey)}" stroke="#a84d95" stroke-width="${R(.7 * s)}" fill="none"/><circle cx="${R(ex)}" cy="${R(ey)}" r="${R(1 * s)}" fill="#6b8f3a"/>`;
+            }
+          }
+          for (const [x, y] of fl) for (let k = 0; k < 4; k++) g += `<ellipse cx="${R(x)}" cy="${R(y - 3 * s)}" rx="${R(1.9 * s)}" ry="${R(3.2 * s)}" fill="${k % 2 ? c : "#e9a6d8"}" transform="rotate(${k * 90 + 45} ${R(x)} ${R(y)})"/>`;
+        } else if (kind === "agastache") {  // Agastache foeniculum: dense tapering purple spike
+          g += `<line x1="0" y1="${R(29 * s)}" x2="0" y2="${R(16 * s)}" stroke="#5a7a3a" stroke-width="${R(2.4 * s)}" stroke-linecap="round"/>`;
+          for (let i = 0; i < 11; i++) {
+            const y = (18 - i * 4.2) * s, w = (8.5 - i * .55) * s;
+            for (let j = -2; j <= 2; j++) {
+              const x = j * w * .5;
+              g += `<circle cx="${R(x)}" cy="${R(y + Math.abs(j) * .8 * s)}" r="${R((2.5 - i * .08) * s)}" fill="${(i + j) % 2 ? "#5d4fb0" : c}"/>`;
+            }
+            if (i % 2 === 0) g += `<line x1="${R(-w * .9)}" y1="${R(y - 1 * s)}" x2="${R(-w * 1.25)}" y2="${R(y - 3.5 * s)}" stroke="#c7b9f2" stroke-width="${R(.8 * s)}" stroke-linecap="round"/><line x1="${R(w * .9)}" y1="${R(y - 1 * s)}" x2="${R(w * 1.25)}" y2="${R(y - 3.5 * s)}" stroke="#c7b9f2" stroke-width="${R(.8 * s)}" stroke-linecap="round"/>`;
+          }
         } else if (kind === "rose") {
           // wild rose: five broad rounded petals, pale centre, ring of yellow stamens
           for (let i = 0; i < 5; i++) g += `<circle cx="0" cy="${-12 * s}" r="${11 * s}" fill="${c}" stroke="#c45a80" stroke-width="${.7 * s}" transform="rotate(${i * 72})"/>`;
