@@ -213,13 +213,41 @@
       const kindOf = id => kinds[id] || ["cone", "#b0368a"];
       // disc golf basket, centred on the chains; pole runs down to the ground
       const basket = () => {
-        let g = `<ellipse cx="0" cy="54" rx="22" ry="5" fill="rgba(42,32,23,.18)"/>`;
-        g += `<line x1="0" y1="-44" x2="0" y2="54" stroke="#4a4f55" stroke-width="4" stroke-linecap="round"/>`;
-        g += `<path d="M-30 8 h60 l-8 17 h-44z" fill="#a9b0b7" stroke="#4a4f55" stroke-width="2" stroke-linejoin="round"/>`;
-        g += `<path d="M-30 8 h60" stroke="#f2c200" stroke-width="3"/>`;
-        for (let i = -4; i <= 4; i++) g += `<path d="M${i * 5} -38 Q ${i * 3.4} -16 ${i * 2.4} 6" fill="none" stroke="#7c838b" stroke-width="1.4"/>`;
-        g += `<ellipse cx="0" cy="-40" rx="23" ry="6.5" fill="#f2c200" stroke="#4a4f55" stroke-width="2"/>`;
-        g += `<ellipse cx="0" cy="6" rx="9" ry="2.5" fill="none" stroke="#7c838b" stroke-width="1.4"/>`;
+        const P = n => n.toFixed(1);
+        let g = "";
+        // ground shadow and a few grass tufts
+        g += `<ellipse cx="0" cy="58" rx="30" ry="6" fill="rgba(42,32,23,.2)"/>`;
+        g += `<g stroke="#6f8f45" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M-22 58 l-3 -7 M-19 59 l1 -8 M-16 58 l4 -6 M15 58 l-3 -6 M18 59 l1 -8 M21 58 l4 -7"/></g>`;
+        // chains: 12 around the ring, back half first, then the pole, then the front half
+        const chain = (a, front) => {
+          const c = Math.cos(a), sn = Math.sin(a);
+          const x0 = 20 * c, y0 = -43 + 5 * sn, xm = 25 * c, ym = -19 + 4 * sn, x1 = 7 * c, y1 = 4 + 2 * sn;
+          const d = `M${P(x0)} ${P(y0)} Q ${P(xm)} ${P(ym)} ${P(x1)} ${P(y1)}`;
+          return `<path d="${d}" fill="none" stroke="${front ? "#4f565d" : "#6b737a"}" stroke-width="2.4" stroke-linecap="round"/>` +
+                 `<path d="${d}" fill="none" stroke="${front ? "#d3d9de" : "#9aa2a9"}" stroke-width="1.5" stroke-dasharray="1.8 1.2" stroke-linecap="round"/>`;
+        };
+        const angles = Array.from({length: 12}, (_, i) => i * Math.PI / 6 + .13);
+        for (const a of angles) if (Math.sin(a) < 0) g += chain(a, false);
+        // pole with a highlight
+        g += `<rect x="-2.6" y="-50" width="5.2" height="108" rx="1.5" fill="#5f666d"/><rect x="-1.4" y="-50" width="1.3" height="108" fill="#c9d0d6" opacity=".8"/>`;
+        // yellow top band (a short cylinder)
+        g += `<path d="M-24 -48 v6 A24 6 0 0 0 24 -42 v-6" fill="#d9a900" stroke="#7a5f00" stroke-width="1.2"/>`;
+        g += `<ellipse cx="0" cy="-48" rx="24" ry="6" fill="#f2c200" stroke="#7a5f00" stroke-width="1.2"/>`;
+        g += `<ellipse cx="0" cy="-48" rx="18.5" ry="4" fill="#b88d00"/>`;
+        for (const a of angles) if (Math.sin(a) >= 0) g += chain(a, true);
+        g += `<ellipse cx="0" cy="4.5" rx="8" ry="2.4" fill="none" stroke="#4f565d" stroke-width="2"/>`;
+        // tray: dark inside, a disc resting in it, slatted wire body, yellow rim
+        g += `<ellipse cx="0" cy="11" rx="30" ry="7" fill="#5b636a"/>`;
+        g += `<g transform="translate(7 9.5) rotate(-9)"><ellipse rx="13" ry="4.2" fill="#e2451b" stroke="#8f2a0b" stroke-width="1"/><ellipse rx="8.5" ry="2.6" fill="#f2683a"/></g>`;
+        g += `<path d="M-30 11 L-24 31 A24 6 0 0 0 24 31 L30 11 A30 7 0 0 1 -30 11 Z" fill="#a9b1b8" stroke="#4f565d" stroke-width="1.2" stroke-linejoin="round"/>`;
+        for (let k = -5; k <= 5; k++) {
+          const xt = k * 5.6, yt = 11 + 7 * Math.sqrt(Math.max(0, 1 - (xt / 30) ** 2));
+          const xb = k * 4.5, yb = 31 + 6 * Math.sqrt(Math.max(0, 1 - (xb / 24) ** 2));
+          g += `<line x1="${P(xt)}" y1="${P(yt)}" x2="${P(xb)}" y2="${P(yb)}" stroke="#6b737a" stroke-width="1.1"/>`;
+        }
+        g += `<path d="M-27 21 A27 6.5 0 0 0 27 21" fill="none" stroke="#6b737a" stroke-width="1"/>`;
+        g += `<path d="M-30 11 A30 7 0 0 0 30 11" fill="none" stroke="#f2c200" stroke-width="3.6" stroke-linecap="round"/>`;
+        g += `<path d="M-30 11 A30 7 0 0 0 30 11" fill="none" stroke="#7a5f00" stroke-width=".8" transform="translate(0 1.9)"/>`;
         return g;
       };
 
