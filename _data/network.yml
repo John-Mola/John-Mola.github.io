@@ -1,0 +1,14 @@
+# Network card on the home page.
+# intro: optional sentence above the list
+# items: title is required; url and note are optional
+items:
+  - title: frsbeelab.org
+    url: https://frsbeelab.org
+    note: Our lab's website (molalab.org also works!)
+  - title: Medium
+    url: https://medium.com/@johnmola
+    note: I sometimes write on Medium
+  # - title: Lorem ipsum
+  #   url: "#network"
+  # - title: Dolor sit amet
+  #   url: "#network"

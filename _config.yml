@@ -1,149 +1,42 @@
-# --- General options --- #
+# johnmola.com: site settings
+# Most day-to-day edits happen elsewhere:
+#   index.md            your bio (the About card) and the one-line tagline
+#   _data/*.yml         the Science, Side Projects and Network lists
+#   _posts/             writing, one Markdown file per post
+#   speaking/index.html the speaker page
 
-# url is the full website URL
-# baseurl is the website's URL without the hostname
-
-url: "https://John-Mola.github.io"
-baseurl: ""
-
-# Name of website
-title: John M. Mola
-
-# Short description of your site
+title: John Mola
 description: Bee biology, pollination ecology, conservation biology
+url: "https://johnmola.com"
+baseurl: ""
+author: John M. Mola
+lang: en
 
-# --- Navigation bar options --- #
+timezone: America/Denver
+markdown: kramdown
+kramdown:
+  input: GFM
+highlighter: rouge
 
-# List of links in the navigation bar
-navbar-links:
-  Home: ""
-  About: "Bio"
-  #Blog: "blog"
-  #Research: "Research"
-  #Publications: "pubs"
-  #CV: "CV"
-  #Resources: "resources"
-  #More:
-  #  - Queen Quest: "https://queenquest.org"
-  #  - Aggie Brickyard: "https://aggiebrickyard.github.io"
-  #  - Williams Lab: "http://williamslab.ucdavis.edu"
-  
-
-avatar: "/img/me_photo_2.png"
-
-# --- Background colour/image options --- #
-
-navbar-col: "gold" 
-# navbar-img: "/img/bgimage.png"
-# footer-col: "blue"
-# footer-img: "/img/bgimage.png"
-# page-col: "#FF0000"
-# page-img: "/img/bgimage.png"
-
-# --- Footer options --- #
-
-# Change all these values or delete the ones you don't want.
-author:
-  name: John M. Mola
-  email: "john.mola@colostate.edu"
-  #github: John-Mola    # eg. daattali
-  #twitter: _JohnMola
-
-
-# Select which links to show in the footer
-footer-links-active:
-  email: true
-  twitter: false
-  github: false
-  linkedin: false
-  stackoverflow: false
-
-# Select which share links to show in posts
-share-links-active:
-  twitter: true
-  facebook: true
-  google: false
-  linkedin: true
-
-# How to display the link to the website in the footer
-url-pretty: "JohnMola.com"  # eg. "deanattali.com/beautiful-jekyll"
-
-# --- Misc --- #
-
+# Keeps old post addresses working, e.g. /2022-06-03-assistant-professor/
+permalink: /:year-:month-:day-:title/
 
 plugins:
   - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-redirect-from
 
-# Fill in your Google Analytics ID to track your website using GA
-google_analytics: "UA-107912354-1"
-
-# Google Tag Manager ID
-#gtm: ""
-
-
-# Excerpt Word Length
-# Truncates the excerpt to the specified number of words on the index page
-excerpt_length: 50
-
-# Character used to separate site title and description in HTML document title
-# and RSS feed title
-title-separator: "-"
-
-# --- Don't need to touch anything below here (but you can if you want) --- #
-
-# Output options (more information on Jekyll's site)
-timezone: "America/Vancouver"
-markdown: kramdown
-highlighter: rouge
-permalink: /:year-:month-:day-:title/
-paginate: 3
-
-kramdown:
-  input: GFM
-
-# Default YAML values (more information on Jekyll's site)
 defaults:
-  -
-    scope:
-      path: ""
-      type: "posts"
-    values:
-      layout: "post"
-      comments: true  # add comments to all blog posts
-      social-share: true # add social media sharing buttons to all blog posts
-  -
-    scope:
-      path: "" # all files
-    values:
-      layout: "page"
-      show-avatar: true
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
 
-# Use tags pages (not recommended if you are deploying via GitHub pages, only set to true if deploying locally with ruby)
-link-tags: false
-
-# Exclude these files from production site
 exclude:
-  - CHANGELOG.md
   - CNAME
-  - Dockerfile
   - Gemfile
   - Gemfile.lock
-  - LICENSE
   - README.md
-  - Vagrantfile
-
-# prose.io config
-prose:
-  rooturl: '_posts'
-  media: 'img'
-  ignore:
-    - 404.html
-    - LICENSE
-    - feed.xml
-    - _config.yml
-    - /_layouts
-    - /_includes
-    - /css
-    - /img
-    - /js
-  
+  - John-Mola.github.io.Rproj
+  - .Rproj.user
+  - vendor

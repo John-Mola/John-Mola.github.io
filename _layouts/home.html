@@ -1,0 +1,79 @@
+---
+layout: default
+---
+{%- comment -%}
+  Home page. The words live elsewhere so you rarely need to touch this file:
+    About card       -> body of index.md
+    Writing card     -> newest posts in _posts/
+    Science, Speaking, Side Projects, Network -> _data/science.yml, _data/speaking.yml, _data/projects.yml, _data/network.yml
+    Coordinates      -> "coords" in index.md
+{%- endcomment -%}
+<nav class="routebar" id="routebar" aria-label="Sections"><div class="in"><a class="me" href="#start">{{ site.title }}</a><ol id="routeList"></ol></div></nav>
+<div class="map" id="map">
+{% include map-layers.html %}
+
+  <header class="hero" id="start">
+    <div class="intro">
+      <h1>{{ site.title }}</h1>
+      <p>{{ page.tagline }}</p>
+      {%- if page.lab_url %}
+      <a class="labnote" href="{{ page.lab_url }}"><span>{{ page.lab_prompt }}</span><b>{{ page.lab_label }} →</b></a>
+      {%- endif %}
+    </div>
+    <nav class="inset" id="inset" aria-label="All sections">
+      <div class="cap"><span>On this page</span></div>
+      <svg id="mini" viewBox="0 0 400 250"></svg>
+    </nav>
+  </header>
+
+  <section class="stop" id="about"><span class="pin"></span><div class="card">
+    <div class="fix"><span>{{ page.coords[0] }}</span></div>
+    <h2>About</h2>
+    {{ content }}
+  </div></section>
+
+  <section class="stop" id="writing"><span class="pin"></span><div class="card">
+    <div class="fix"><span>{{ page.coords[1] }}</span></div>
+    <h2>Writing</h2>
+    <ul>
+      {%- for post in site.posts limit: 3 %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="note">· {{ post.date | date: "%b %Y" }}</span></li>
+      {%- endfor %}
+    </ul>
+    <a class="more" href="{{ '/writing/' | relative_url }}">All writing ({{ site.posts.size }}) →</a>
+  </div></section>
+
+  <section class="stop" id="science"><span class="pin"></span><div class="card">
+    <div class="fix"><span>{{ page.coords[2] }}</span></div>
+    <h2>Science</h2>
+    {% include linklist.html data=site.data.science %}
+  </div></section>
+
+  <section class="stop" id="speaking"><span class="pin"></span><div class="card">
+    <div class="fix"><span>{{ page.coords[3] }}</span></div>
+    <h2>Speaking</h2>
+    {% include linklist.html data=site.data.speaking %}
+    {%- if page.speaking_page %}
+    <a class="more" href="{{ '/speaking/' | relative_url }}">Talks, fees and booking →</a>
+    {%- endif %}
+  </div></section>
+
+  <section class="stop" id="projects"><span class="pin"></span><div class="card">
+    <div class="fix"><span>{{ page.coords[4] }}</span></div>
+    <h2>Side Projects</h2>
+    {% include linklist.html data=site.data.projects %}
+  </div></section>
+
+  <section class="stop" id="network"><span class="pin"></span><div class="card">
+    <div class="fix"><span>{{ page.coords[5] }}</span></div>
+    <h2>Network</h2>
+    {% include linklist.html data=site.data.network %}
+  </div></section>
+
+  <p class="mark"><a href="{{ '/feed.xml' | relative_url }}">RSS</a> · © {{ site.time | date: "%Y" }} {{ site.author }}</p>
+</div>
+
+<script id="map-config" type="application/json">
+{"order": [["about","About"],["writing","Writing"],["science","Science"],["speaking","Speaking"],["projects","Side Projects"],["network","Network"]],
+ "kinds": {"about":["echinacea","#d277b1"],"writing":["helianthus","#f4b70f"],"science":["bergamot","#c49de6"],"speaking":["cleome","#d77fc4"],"projects":["agastache","#8a78dd"],"network":["rabbitbrush","#ecbd26"]}}
+</script>
